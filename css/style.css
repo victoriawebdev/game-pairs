@@ -1,0 +1,276 @@
+/* Specification */
+
+:root {
+  --gap: 10px;
+  --color-light: #fff;
+  --color-dark: #2f2f2f;
+  --bg-color-light: #fffff1;
+  --bg-color: #b19481;
+  --bg-color-dark: #d59062;
+  --bg-color-success: #73997c;
+  --duration: 0.3s;
+  --timing-function: ease-in-out;
+}
+
+html {
+  box-sizing: border-box;
+}
+
+* {
+  box-sizing: inherit;
+}
+
+.title-reset {
+  margin: 0;
+}
+
+.list-reset {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.btn-reset {
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+body {
+  height: 100vh;
+  font-family: 'Arial', sans-serif;
+  font-size: 16px;
+  color: var(--color-dark);
+  background-color: var(--bg-color-light);
+}
+
+.container {
+  position: relative;
+  margin: 0 auto;
+  padding: 0 15px;
+  width: 100%;
+  max-width: 1140px;
+  height: 100%;
+}
+
+.d-flex {
+  display: flex;
+}
+
+.flex-column {
+  flex-direction: column;
+}
+
+.justify-content-center {
+  justify-content: center
+}
+
+.align-items-center {
+  align-items: center;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: block;
+  margin: 0 auto;
+  padding: 20px 50px;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 16px;
+  color: var(--color-light);
+  text-transform: uppercase;
+  text-align: center;
+  background-color: #bb7c7c;
+  box-shadow: 4px 5px 8px rgba(0, 0, 0, 0.2);
+  transition: background-color var(--duration) var(--timing-function), box-shadow var(--duration) var(--timing-function);
+}
+
+.btn:focus-visible {
+  outline: none;
+  background-color: #794343;
+}
+
+.btn:hover {
+  background-color: #794343;
+}
+
+.btn:active  {
+  background-color: #613131;
+  box-shadow: none;
+}
+
+.btn:disabled {
+  background-color: #c09595;
+  box-shadow: none;
+  cursor: default;
+}
+
+/* Main */
+
+.main {
+  padding: 10px 0;
+  height: 100%;
+}
+
+.main-title {
+  margin-bottom: var(--gap);
+  font-size: 50px;
+  text-align: center;
+}
+
+.form {
+  width: 40%;
+  height: 85%;
+  margin: auto;
+}
+
+.form__text {
+  margin-bottom: var(--gap);
+  font-size: 15px;
+  color: #686868;
+}
+
+.form__input {
+  margin-bottom: var(--gap);
+  padding: 15px 25px;
+  border: none;
+  border-radius: 10px;
+  width: 100%;
+  font-weight: 400;
+  line-height: 2em;
+  background-color: #ebebeb;
+}
+
+.form__input::placeholder {
+  font-family: 'Arial', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 2em;
+  color: #686868;
+}
+
+.form__input:focus {
+  outline: none;
+  background-color: #f5f5f5;
+}
+
+.form__input:hover {
+  background-color: #f5f5f5;
+}
+
+.form__input:active {
+  background-color: #f5f5f5;
+}
+
+.cards {
+  gap: var(--gap);
+  height: 80%;
+}
+
+.cards:not(:last-child) {
+  margin-bottom: var(--gap);
+}
+
+.card {
+  position: relative;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 40px;
+  cursor: pointer;
+}
+
+.card-2 {
+  flex-basis: 35%;
+}
+
+.card-4 {
+  flex-basis: 20%;
+}
+
+.card-6 {
+  flex-basis: 15%;
+}
+
+.card-8 {
+  flex-basis: 11%;
+}
+
+.card-10 {
+  flex-basis: 9%;
+}
+
+.front,
+.back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  backface-visibility: hidden;
+  border-radius: inherit;
+  width: 100%;
+  height: 100%;
+  box-shadow: 4px 5px 8px rgba(0, 0, 0, 0.2);
+}
+
+.front {
+  color: var(--color-light);
+  background-color: var(--bg-color-dark);
+  transform: perspective(600px) rotateY(180deg);
+  transition: transform var(--duration) var(--timing-function), background-color var(--duration) var(--timing-function), box-shadow var(--duration) var(--timing-function);
+}
+
+.back {
+  background-color: var(--bg-color);
+  transform: perspective(600px) rotateY(0);
+  transition: transform var(--duration) var(--timing-function);
+}
+
+.card.open .front {
+  transform: perspective(600px) rotateY(0);
+}
+
+.card.open .back {
+  transform: perspective(600px) rotateY(-180deg);
+}
+
+.card.success .front {
+  background-color: var(--bg-color-success);
+  box-shadow: none;
+  transform: perspective(600px) rotateY(0);
+}
+
+.card.success .back {
+  transform: perspective(600px) rotateY(-180deg);
+}
+
+.timer {
+  position: absolute;
+  top: 0;
+  right: 15px;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  font-weight: bold;
+  font-size: 30px;
+  color: #686868;
+  box-shadow: 4px 5px 8px rgba(0, 0, 0, 0.2);
+}
+
+.widget {
+  position: absolute;
+  inset: 0;
+  row-gap: var(--gap);
+  border-radius: 10px;
+  background-color: rgba(255, 255, 241, 0.85);
+}
+
+.widget__text {
+  font-size: 40px;
+}
+
+.widget__btn {
+  padding: 14px 30px;
+}
